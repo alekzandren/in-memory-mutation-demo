@@ -1,4 +1,9 @@
 # C++23 Polymorphic Memory Engine
+
+[![C++23](https://img.shields.io/badge/C%2B%2B-23-blue.svg)](https://en.cppreference.com/w/cpp/compiler_support)
+[![CMake](https://img.shields.io/badge/CMake-3.22%2B-green.svg)](https://cmake.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
 An educational cross-platform demonstration of **in-memory polymorphic data mutation**, page protection management, and secure memory sanitization implemented using modern **C++23** features (`std::span`, `std::expected`).
 **Educational Disclaimer**: This project is designed purely for educational and research purposes to study binary mechanics, memory layout manipulation, and defense-in-depth concepts.
 
