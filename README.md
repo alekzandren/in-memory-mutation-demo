@@ -71,7 +71,17 @@ cmake --build build
 
 ## How It Works
 ```Plaintext
-┌─────────────────────────┐ │ Encrypted Data (.data) │ └────────────┬────────────┘ │ ▼ ┌─────────────────────────┐ VirtualProtect / mprotect │ Change Protection RW ├────────────────────────────────┐ └────────────┬────────────┘ │ │ ▼ ▼ ┌───────────────────────────────┐ ┌─────────────────────────┐ │ In-Memory Decryption (Mutate) │ │ Execute / Read Payload │ └───────────────┬───────────────┘ └────────────┬────────────┘ │ │ ▼ ▼ ┌───────────────────────────────┐ ┌─────────────────────────┐ │ Dynamic Re-encryption │ │ Restore Page Protection ├───────────────►│ (New Random Key) │ └────────────┬────────────┘ └───────────────┬───────────────┘ │ │ ▼ ▼ ┌─────────────────────────┐ ┌───────────────────────────────┐ │ Safe Wipe & Exit │◄───────────────┤ Re-apply Write Protection │ └─────────────────────────┘ └───────────────────────────────┘
+┌──────┬──────────────────────────────────────────┬────────────────────────────────────────────────────────────────┐
+│ Step │ Execution Phase                          │ Memory State & Operation                                       │
+├──────┼──────────────────────────────────────────┼────────────────────────────────────────────────────────────────┤
+│  01  │ Initial State                            │ Payload is encrypted in standard data segment (.data).         │
+│  02  │ Protection Shift (ReadWrite)             │ Invokes VirtualProtect / mprotect to enable write access.      │
+│  03  │ In-Place Decryption                      │ Applies initial key transformation to yield plaintext string.  │
+│  04  │ Payload Execution                        │ Data is safely read and processed in memory.                   │
+│  05  │ Dynamic Mutation (Polymorphic Re-encrypt) │ Re-encrypts payload using a fresh random key (std::mt19937).    │
+│  06  │ Restore Protection                       │ Memory page access rights revert to initial safe flags.        │
+│  07  │ Secure Sanitization                       │ Temporarily unlocks RW access and wipes memory with zeros.     │
+└──────┴──────────────────────────────────────────┴────────────────────────────────────────────────────────────────┘
 ```
 1. **Page Permissions**: By default, static read-only buffers cannot be modified at runtime. The engine uses system primitives to temporarily switch memory pages to `ReadWrite`.
 2. **In-place Transformation**: Payload bytes are mutated using layered XOR and position-dependent offsets directly within process memory.
