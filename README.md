@@ -1,8 +1,11 @@
 # C++23 Polymorphic Memory Engine
 
-[![C++23](https://img.shields.io/badge/C%2B%2B-23-blue.svg)](https://en.cppreference.com/w/cpp/compiler_support)
-[![CMake](https://img.shields.io/badge/CMake-3.22%2B-green.svg)](https://cmake.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![C++23](https://img.shields.io/badge/C%2B%2B-23-blue.svg?style=flat-square&logo=cplusplus&logoColor=white)](https://en.cppreference.com/w/cpp/23)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
+[![Build Status](https://img.shields.io/badge/Build-Passing-brightgreen.svg?style=flat-square)](https://github.com/alekzandren/cpp23-polymorphic-memory-engine)
+[![Version](https://img.shields.io/badge/Version-1.0.0-blueviolet.svg?style=flat-square)](https://github.com/alekzandren/cpp23-polymorphic-memory-engine)
+[![CMake](https://img.shields.io/badge/CMake-3.28%2B-064F8C.svg?style=flat-square&logo=cmake&logoColor=white)](https://cmake.org/)
+[![Category: Low-Level Security](https://img.shields.io/badge/Category-Low--Level%20Security-red.svg?style=flat-square)](https://github.com/alekzandren/cpp23-polymorphic-memory-engine)
 
 An educational cross-platform demonstration of **in-memory polymorphic data mutation**, page protection management, and secure memory sanitization implemented using modern **C++23** features (`std::span`, `std::expected`).
 **Educational Disclaimer**: This project is designed purely for educational and research purposes to study binary mechanics, memory layout manipulation, and defense-in-depth concepts.
