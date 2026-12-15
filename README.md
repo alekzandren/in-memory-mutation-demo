@@ -55,7 +55,7 @@ PolymorphicEngine/
 ## Command Line (CMake)
 ```Bash
 # Clone the repository
-git clone https://github.com/your-username/cpp23-polymorphic-memory-engine.git
+git clone https://github.com/alekzandren/cpp23-polymorphic-memory-engine.git
 cd cpp23-polymorphic-memory-engine
 
 # Configure the build directory
